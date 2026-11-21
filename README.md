@@ -4,10 +4,8 @@ Documentação do meu aprendizado em pentesting e bug bounty.
 
 ## Trilha de Estudos
 
-- [x] TryHackMe — Enumeration & Brute Force
-- [x] PortSwigger — Authentication Vulnerabilities
-- [x] PortSwigger — SQL Injection
-- [ ] PortSwigger — Cross-site scripting
+- [x] TryHackMe 
+- [x] PortSwigger 
 - [ ] HackTheBox
 
 
