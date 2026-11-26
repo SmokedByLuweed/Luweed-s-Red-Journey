@@ -33,12 +33,9 @@ Abaixo, o script usado para confirmar que a discrepância de parsing realmente a
 <img width="1596" height="1038" alt="image" src="https://github.com/user-attachments/assets/2371b098-7ddc-4c39-a69d-fb7c96a1513b" />
 <br>
 
-Durante essa fase, testei múltiplos pontos de reflexão antes de confirmar a estratégia final — documentando isso aqui porque é útil para quem for reproduzir esse processo em outro alvo:
+Durante essa fase, testei múltiplos pontos de reflexão antes de confirmar a estratégia final —
 
-- **Comentário de post** (`/post/comment`): entrada refletida, porém com **encoding completo** de caracteres especiais (`<`, `>`, `"` viravam `&lt;`, `&gt;`, `&quot;`) — rota descartada para XSS direto.
-- **404 genérico**: corpo fixo `"Not Found"`, sem nenhum eco do path requisitado — descartado.
-- **Redirect de barra** (`/resources/labheader/js` → `/resources/labheader/js/`): o parâmetro aparecia apenas no header `Location`, que nunca executa JavaScript — descartado.
-- **Arquivo `.js` estático** (`labHeader.js`): continha um sink interessante de DOM XSS (`innerHTML = evt.data` recebendo dados de WebSocket), mas sem nenhum ponto de reflexão de request HTTP — fora do escopo desse vetor específico.
+**Arquivo `.js` estático** (`labHeader.js`): continha um sink interessante de DOM XSS (`innerHTML = evt.data` recebendo dados de WebSocket), mas sem nenhum ponto de reflexão de request HTTP — fora do escopo desse vetor específico.
 
 ## Passo 3 — Script final de exploração
 Depois de mapear a estrutura correta de headers (incluindo remover duplicações de `Host` que inicialmente causavam `421 Misdirected Request`), cheguei ao script abaixo:
