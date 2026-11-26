@@ -123,10 +123,8 @@ Lab resolvido com sucesso — `alert()` disparado no navegador do Carlos atravé
 ## Lições aprendidas
 - Infraestruturas que combinam **HTTP/1.1** entre front-end e back-end podem sofrer **0.CL request smuggling** quando o front-end trata headers malformados (como `Content-Length` com espaço antes dos dois-pontos) de forma permissiva, enquanto o back-end os interpreta normalmente.
 - Confirmar o desync é uma etapa **separada** de explorá-lo — é possível ter uma discrepância de parsing real sem ainda ter uma estratégia de exploração funcional.
-- Nem todo ponto de reflexão de input é explorável: encoding contextual (como visto no comentário de post) pode neutralizar completamente uma tentativa de XSS refletido, exigindo buscar vetores alternativos (nesse caso, queue poisoning em vez de reflexão direta).
 - A extensão **Turbo Intruder** é essencial para esse tipo de ataque porque dá controle fino sobre `Content-Length` declarado, reaproveitamento de conexão e pipelining — controles que o Repeater não oferece.
 
 ## Referências
 - James Kettle — *HTTP/1.1 Must Die: The Desync Endgame*: https://portswigger.net/research/http1-must-die
-- PortSwigger Blog — *HTTP/1.1 Must Die: Conquering the 0.CL Challenge*: https://portswigger.net/blog/http-1-1-must-die-conquering-the-0-cl-challenge
-- Lab: https://portswigger.net/web-security/request-smuggling/advanced/lab-request-smuggling-0cl-request-smuggling
+
